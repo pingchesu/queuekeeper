@@ -20,6 +20,10 @@ def test_url_redaction_removes_userinfo_query_and_fragment() -> None:
     )
 
 
+def test_url_redaction_preserves_ipv6_brackets() -> None:
+    assert redact_url("http://[::1]:8080/hook?token=abc#fragment") == "http://[::1]:8080/hook"
+
+
 def test_safe_error_redacts_assignments_and_bounds_length() -> None:
     error = safe_error("request failed token=abc password=pw " + "x" * 300, max_length=80)
     assert "abc" not in error and "pw" not in error

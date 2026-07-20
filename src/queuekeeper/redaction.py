@@ -25,6 +25,8 @@ def redact(value: Any) -> Any:
 def redact_url(url: str) -> str:
     parsed = urlsplit(url)
     host = parsed.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
     if parsed.port is not None:
         host = f"{host}:{parsed.port}"
     return urlunsplit((parsed.scheme, host, parsed.path, "", ""))
