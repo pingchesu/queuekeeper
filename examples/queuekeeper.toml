@@ -1,0 +1,9 @@
+[queuekeeper]
+database_path = "var/queuekeeper.db"
+receipt_path = "var/queuekeeper-receipts.jsonl"
+max_attempts = 5
+lease_seconds = 30
+batch_size = 20
+timeout_seconds = 10
+retry_base_seconds = 2
+retry_cap_seconds = 300

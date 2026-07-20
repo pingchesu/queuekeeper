@@ -16,9 +16,13 @@ python -m venv .venv
 .venv/bin/pytest -q
 .venv/bin/ruff check src tests
 .venv/bin/mypy src
+.venv/bin/queuekeeper --config examples/queuekeeper.toml init
+.venv/bin/queuekeeper --config examples/queuekeeper.toml status
 ```
 
-The CLI and operational workflow are documented as the implementation grows.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/OPERATIONS.md`](docs/OPERATIONS.md), and
+[`docs/SECURITY.md`](docs/SECURITY.md) for state, failure, and trust boundaries.
 
 ## Data boundary
 
